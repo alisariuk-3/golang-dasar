@@ -43,12 +43,11 @@ func getProductById(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	for _, c := range categories {
-		if c.ID == id {
-			w.Header().Set("Content-Type", "application/json")
-			json.NewEncoder(w).Encode(c)
-			return
-		}
+	category, _ := findCategoryByID(id)
+	if category != nil {
+		w.Header().Set("Content-Type", "application/json")
+		json.NewEncoder(w).Encode(category)
+		return
 	}
 
 	http.Error(w, "Categories Not Found", http.StatusNotFound)
