@@ -6,6 +6,12 @@ import (
 	"net/http"
 )
 
+type Produk struct {
+	ID          int    `json:"id"`
+	Nama        string `json:"nama"`
+	Description int    `json:"description"`
+}
+
 func main() {
 	http.HandleFunc("/health", func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
