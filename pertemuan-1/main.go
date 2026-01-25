@@ -36,7 +36,7 @@ func findCategoryByID(id int) (*Categories, int) {
 	return nil, -1
 }
 
-func getProductById(w http.ResponseWriter, r *http.Request) {
+func getCategoriesById(w http.ResponseWriter, r *http.Request) {
 	id, err := getIDFromURL(r)
 	if err != nil {
 		http.Error(w, "Invalid Categories ID", http.StatusBadRequest)
@@ -109,7 +109,7 @@ func deleteCategory(w http.ResponseWriter, r *http.Request) {
 func main() {
 	http.HandleFunc("/categories/", func(w http.ResponseWriter, r *http.Request) {
 		if r.Method == "GET" {
-			getProductById(w, r)
+			getCategoriesById(w, r)
 		} else if r.Method == "PUT" {
 			updateCategory(w, r)
 		} else if r.Method == "DELETE" {
