@@ -1,0 +1,17 @@
+### Health check
+GET http://localhost:8080/health
+
+### Get categories
+GET http://localhost:8080/categories
+
+### Create categories
+POST http://localhost:8080/categories
+Content-Type: application/json
+
+{
+   "nama": "Minuman",
+   "description": "Kategori untuk semua jenis minuman"
+}
+
+### Get category by ID
+GET http://localhost:8080/categories/1
