@@ -66,8 +66,7 @@ func getCategoriesById(w http.ResponseWriter, r *http.Request) {
 
 	category, _ := findCategoryByID(id)
 	if category != nil {
-		w.Header().Set("Content-Type", "application/json")
-		json.NewEncoder(w).Encode(category)
+		generateResponse(w, http.StatusOK, category)
 		return
 	}
 
