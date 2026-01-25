@@ -41,6 +41,36 @@ func getProductById(w http.ResponseWriter, r *http.Request) {
 	http.Error(w, "Categories Not Found", http.StatusNotFound)
 }
 
+func updateCategory(w http.ResponseWriter, r *http.Request) {
+	idStr := strings.TrimPrefix(r.URL.Path, "/categories/")
+
+	id, err := strconv.Atoi(idStr)
+	if err != nil {
+		http.Error(w, "Invalid Categories ID", http.StatusBadRequest)
+		return
+	}
+
+	var updatedCategories Categories
+	err = json.NewDecoder(r.Body).Decode(&updatedCategories)
+	if err != nil {
+		http.Error(w, "Invalid Request", http.StatusBadRequest)
+		return
+	}
+
+	for i, c := range categories {
+		if c.ID == id {
+			updatedCategories.ID = id
+			categories[i] = updatedCategories
+
+			w.Header().Set("Content-Type", "application/json")
+			json.NewEncoder(w).Encode(updatedCategories)
+			return
+		}
+	}
+
+	http.Error(w, "Categories Not Found", http.StatusNotFound)
+}
+
 func deleteCategory(w http.ResponseWriter, r *http.Request) {
 	idStr := strings.TrimPrefix(r.URL.Path, "/categories/")
 	id, err := strconv.Atoi(idStr)
@@ -68,6 +98,8 @@ func main() {
 	http.HandleFunc("/categories/", func(w http.ResponseWriter, r *http.Request) {
 		if r.Method == "GET" {
 			getProductById(w, r)
+		} else if r.Method == "PUT" {
+			updateCategory(w, r)
 		} else if r.Method == "DELETE" {
 			deleteCategory(w, r)
 		}
