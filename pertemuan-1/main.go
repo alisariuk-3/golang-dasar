@@ -36,6 +36,12 @@ func findCategoryByID(id int) (*Categories, int) {
 	return nil, -1
 }
 
+func generateResponse(w http.ResponseWriter, status int, data interface{}) {
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(status)
+	json.NewEncoder(w).Encode(data)
+}
+
 func createCategories(w http.ResponseWriter, r *http.Request) {
 	var newCategories Categories
 
