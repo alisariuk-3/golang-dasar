@@ -15,3 +15,6 @@ Content-Type: application/json
 
 ### Get category by ID
 GET http://localhost:8080/categories/1
+
+### DELETE category by ID
+DELETE http://localhost:8080/categories/1
