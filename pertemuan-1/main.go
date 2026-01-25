@@ -22,6 +22,11 @@ var categories = []Categories{
 	},
 }
 
+func getIDFromURL(r *http.Request) (int, error) {
+	idStr := strings.TrimPrefix(r.URL.Path, "/categories/")
+	return strconv.Atoi(idStr)
+}
+
 func getProductById(w http.ResponseWriter, r *http.Request) {
 	idStr := strings.TrimPrefix(r.URL.Path, "/categories/")
 	id, err := strconv.Atoi(idStr)
