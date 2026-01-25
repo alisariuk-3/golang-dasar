@@ -96,8 +96,7 @@ func updateCategory(w http.ResponseWriter, r *http.Request) {
 	updatedCategories.ID = id
 	categories[index] = updatedCategories
 
-	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(updatedCategories)
+	generateResponse(w, http.StatusOK, updatedCategories)
 }
 
 func deleteCategory(w http.ResponseWriter, r *http.Request) {
