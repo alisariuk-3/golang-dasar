@@ -72,6 +72,8 @@ func main() {
 		}
 	})
 
+	http.HandleFunc("/categories/", getProductById)
+
 	fmt.Println("Server run on PORT 8080")
 	err := http.ListenAndServe(":8080", nil)
 	if err != nil {
