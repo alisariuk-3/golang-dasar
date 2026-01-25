@@ -16,5 +16,14 @@ Content-Type: application/json
 ### Get category by ID
 GET http://localhost:8080/categories/1
 
-### DELETE category by ID
+### Update category by ID
+PUT http://localhost:8080/categories/1
+Content-Type: application/json
+
+{
+   "nama": "Makanan",
+   "description": "Kategori untuk semua jenis makanan"
+}
+
+### Delete category by ID
 DELETE http://localhost:8080/categories/1
