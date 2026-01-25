@@ -54,9 +54,7 @@ func createCategories(w http.ResponseWriter, r *http.Request) {
 	newCategories.ID = len(categories) + 1
 	categories = append(categories, newCategories)
 
-	w.Header().Set("Content-Type", "application/json")
-	w.WriteHeader(http.StatusCreated)
-	json.NewEncoder(w).Encode(newCategories)
+	generateResponse(w, http.StatusCreated, newCategories)
 }
 
 func getCategoriesById(w http.ResponseWriter, r *http.Request) {
