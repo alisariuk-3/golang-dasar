@@ -81,26 +81,24 @@ func updateCategory(w http.ResponseWriter, r *http.Request) {
 }
 
 func deleteCategory(w http.ResponseWriter, r *http.Request) {
-	idStr := strings.TrimPrefix(r.URL.Path, "/categories/")
-	id, err := strconv.Atoi(idStr)
+	id, err := getIDFromURL(r)
 	if err != nil {
 		http.Error(w, "Invalid Categories ID", http.StatusBadRequest)
 		return
 	}
 
-	for i, c := range categories {
-		if c.ID == id {
-			categories = append(categories[:i], categories[i+1:]...)
-
-			w.Header().Set("Content-Type", "application/json")
-			json.NewEncoder(w).Encode(map[string]string{
-				"message": "Categories Deleted Successfully",
-			})
-			return
-		}
+	category, index := findCategoryByID(id)
+	if category == nil {
+		http.Error(w, "Categories Not Found", http.StatusNotFound)
+		return
 	}
 
-	http.Error(w, "Categories Not Found", http.StatusNotFound)
+	categories = append(categories[:index], categories[index+1:]...)
+
+	w.Header().Set("Content-Type", "application/json")
+	json.NewEncoder(w).Encode(map[string]string{
+		"message": "Categories Deleted Successfully",
+	})
 }
 
 func main() {
