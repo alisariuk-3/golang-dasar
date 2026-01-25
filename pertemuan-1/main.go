@@ -27,6 +27,15 @@ func getIDFromURL(r *http.Request) (int, error) {
 	return strconv.Atoi(idStr)
 }
 
+func findCategoryByID(id int) (*Categories, int) {
+	for i, c := range categories {
+		if c.ID == id {
+			return &categories[i], i
+		}
+	}
+	return nil, -1
+}
+
 func getProductById(w http.ResponseWriter, r *http.Request) {
 	id, err := getIDFromURL(r)
 	if err != nil {
