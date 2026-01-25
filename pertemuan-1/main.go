@@ -29,6 +29,13 @@ func main() {
 		})
 	})
 
+	http.HandleFunc("/categories", func(w http.ResponseWriter, r *http.Request) {
+		if r.Method == "GET" {
+			w.Header().Set("Content-Type", "application/json")
+			json.NewEncoder(w).Encode(categories)
+		}
+	})
+
 	fmt.Println("Server run on PORT 8080")
 	err := http.ListenAndServe(":8080", nil)
 	if err != nil {
