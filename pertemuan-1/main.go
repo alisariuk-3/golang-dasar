@@ -114,8 +114,7 @@ func deleteCategory(w http.ResponseWriter, r *http.Request) {
 
 	categories = append(categories[:index], categories[index+1:]...)
 
-	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(map[string]string{
+	generateResponse(w, http.StatusOK, map[string]string{
 		"message": "Categories Deleted Successfully",
 	})
 }
