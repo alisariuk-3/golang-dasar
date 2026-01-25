@@ -28,8 +28,7 @@ func getIDFromURL(r *http.Request) (int, error) {
 }
 
 func getProductById(w http.ResponseWriter, r *http.Request) {
-	idStr := strings.TrimPrefix(r.URL.Path, "/categories/")
-	id, err := strconv.Atoi(idStr)
+	id, err := getIDFromURL(r)
 	if err != nil {
 		http.Error(w, "Invalid Categories ID", http.StatusBadRequest)
 		return
