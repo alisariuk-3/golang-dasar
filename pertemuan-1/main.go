@@ -6,28 +6,31 @@ import (
 	"net/http"
 	"strconv"
 	"strings"
+	"time"
 )
 
 type Categories struct {
-	ID          int    `json:"id"`
+	ID          int64  `json:"id"`
 	Nama        string `json:"nama"`
 	Description string `json:"description"`
 }
 
 var categories = []Categories{
 	{
-		ID:          1,
+		ID:          time.Now().UnixMilli(),
 		Nama:        "Daging",
 		Description: "Daging kaya akan protein",
 	},
 }
+
+// Helper Functions
 
 func getIDFromURL(r *http.Request) (int, error) {
 	idStr := strings.TrimPrefix(r.URL.Path, "/categories/")
 	return strconv.Atoi(idStr)
 }
 
-func findCategoryByID(id int) (*Categories, int) {
+func findCategoryByID(id int64) (*Categories, int) {
 	for i, c := range categories {
 		if c.ID == id {
 			return &categories[i], i
@@ -42,6 +45,8 @@ func generateResponse(w http.ResponseWriter, status int, data interface{}) {
 	json.NewEncoder(w).Encode(data)
 }
 
+// Handler Functions
+
 func createCategories(w http.ResponseWriter, r *http.Request) {
 	var newCategories Categories
 
@@ -51,7 +56,7 @@ func createCategories(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	newCategories.ID = len(categories) + 1
+	newCategories.ID = time.Now().UnixMilli()
 	categories = append(categories, newCategories)
 
 	generateResponse(w, http.StatusCreated, newCategories)
@@ -64,7 +69,7 @@ func getCategoriesById(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	category, _ := findCategoryByID(id)
+	category, _ := findCategoryByID(int64(id))
 	if category != nil {
 		generateResponse(w, http.StatusOK, category)
 		return
@@ -87,13 +92,13 @@ func updateCategory(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	category, index := findCategoryByID(id)
+	category, index := findCategoryByID(int64(id))
 	if category == nil {
 		http.Error(w, "Categories Not Found", http.StatusNotFound)
 		return
 	}
 
-	updatedCategories.ID = id
+	updatedCategories.ID = int64(id)
 	categories[index] = updatedCategories
 
 	generateResponse(w, http.StatusOK, updatedCategories)
@@ -106,7 +111,7 @@ func deleteCategory(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	category, index := findCategoryByID(id)
+	category, index := findCategoryByID(int64(id))
 	if category == nil {
 		http.Error(w, "Categories Not Found", http.StatusNotFound)
 		return
