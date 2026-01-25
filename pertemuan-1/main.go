@@ -132,16 +132,14 @@ func main() {
 
 	http.HandleFunc("/categories", func(w http.ResponseWriter, r *http.Request) {
 		if r.Method == "GET" {
-			w.Header().Set("Content-Type", "application/json")
-			json.NewEncoder(w).Encode(categories)
+			generateResponse(w, http.StatusOK, categories)
 		} else if r.Method == "POST" {
 			createCategories(w, r)
 		}
 	})
 
 	http.HandleFunc("/health", func(w http.ResponseWriter, r *http.Request) {
-		w.Header().Set("Content-Type", "application/json")
-		json.NewEncoder(w).Encode(map[string]string{
+		generateResponse(w, http.StatusOK, map[string]string{
 			"status":  "OK",
 			"message": "API is healty",
 		})
