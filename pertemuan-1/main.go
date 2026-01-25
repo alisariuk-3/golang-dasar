@@ -41,13 +41,36 @@ func getProductById(w http.ResponseWriter, r *http.Request) {
 	http.Error(w, "Categories Not Found", http.StatusNotFound)
 }
 
+func deleteCategory(w http.ResponseWriter, r *http.Request) {
+	idStr := strings.TrimPrefix(r.URL.Path, "/categories/")
+	id, err := strconv.Atoi(idStr)
+	if err != nil {
+		http.Error(w, "Invalid Categories ID", http.StatusBadRequest)
+		return
+	}
+
+	for i, c := range categories {
+		if c.ID == id {
+			categories = append(categories[:i], categories[i+1:]...)
+
+			w.Header().Set("Content-Type", "application/json")
+			json.NewEncoder(w).Encode(map[string]string{
+				"message": "Categories Deleted Successfully",
+			})
+			return
+		}
+	}
+
+	http.Error(w, "Categories Not Found", http.StatusNotFound)
+}
+
 func main() {
-	http.HandleFunc("/health", func(w http.ResponseWriter, r *http.Request) {
-		w.Header().Set("Content-Type", "application/json")
-		json.NewEncoder(w).Encode(map[string]string{
-			"status":  "OK",
-			"message": "API is healty",
-		})
+	http.HandleFunc("/categories/", func(w http.ResponseWriter, r *http.Request) {
+		if r.Method == "GET" {
+			getProductById(w, r)
+		} else if r.Method == "DELETE" {
+			deleteCategory(w, r)
+		}
 	})
 
 	http.HandleFunc("/categories", func(w http.ResponseWriter, r *http.Request) {
@@ -72,7 +95,13 @@ func main() {
 		}
 	})
 
-	http.HandleFunc("/categories/", getProductById)
+	http.HandleFunc("/health", func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		json.NewEncoder(w).Encode(map[string]string{
+			"status":  "OK",
+			"message": "API is healty",
+		})
+	})
 
 	fmt.Println("Server run on PORT 8080")
 	err := http.ListenAndServe(":8080", nil)
