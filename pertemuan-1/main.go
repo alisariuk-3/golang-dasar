@@ -36,6 +36,23 @@ func findCategoryByID(id int) (*Categories, int) {
 	return nil, -1
 }
 
+func createCategories(w http.ResponseWriter, r *http.Request) {
+	var newCategories Categories
+
+	err := json.NewDecoder(r.Body).Decode(&newCategories)
+	if err != nil {
+		http.Error(w, "Invalid Request", http.StatusBadRequest)
+		return
+	}
+
+	newCategories.ID = len(categories) + 1
+	categories = append(categories, newCategories)
+
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(http.StatusCreated)
+	json.NewEncoder(w).Encode(newCategories)
+}
+
 func getCategoriesById(w http.ResponseWriter, r *http.Request) {
 	id, err := getIDFromURL(r)
 	if err != nil {
@@ -117,20 +134,7 @@ func main() {
 			w.Header().Set("Content-Type", "application/json")
 			json.NewEncoder(w).Encode(categories)
 		} else if r.Method == "POST" {
-			var newCategories Categories
-
-			err := json.NewDecoder(r.Body).Decode(&newCategories)
-			if err != nil {
-				http.Error(w, "Invalid Request", http.StatusBadRequest)
-				return
-			}
-
-			newCategories.ID = len(categories) + 1
-			categories = append(categories, newCategories)
-
-			w.Header().Set("Content-Type", "application/json")
-			w.WriteHeader(http.StatusCreated)
-			json.NewEncoder(w).Encode(newCategories)
+			createCategories(w, r)
 		}
 	})
 
