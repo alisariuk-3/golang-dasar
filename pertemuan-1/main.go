@@ -6,10 +6,18 @@ import (
 	"net/http"
 )
 
-type Produk struct {
+type Categories struct {
 	ID          int    `json:"id"`
 	Nama        string `json:"nama"`
-	Description int    `json:"description"`
+	Description string `json:"description"`
+}
+
+var categories = []Categories{
+	{
+		ID:          1,
+		Nama:        "Daging",
+		Description: "Daging kaya akan protein",
+	},
 }
 
 func main() {
