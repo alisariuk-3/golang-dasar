@@ -6,6 +6,9 @@ import (
 	"net/http"
 	"os"
 	database "pertemuan-2/databases"
+	handlers "pertemuan-2/handlers"
+	"pertemuan-2/repositories"
+	"pertemuan-2/services"
 	"strings"
 
 	"github.com/spf13/viper"
@@ -37,6 +40,13 @@ func main() {
 		log.Fatal("Failed to initialize database:", err)
 	}
 	defer db.Close()
+
+	repositories := repositories.NewCategoriesRepository(db)
+	services := services.NewCategoriesService(repositories)
+	handlers := handlers.NewCategoriesHandler(services)
+
+	// HTTP Routes
+	http.HandleFunc("/categories", handlers.HandleCategories)
 
 	addr := "0.0.0.0:" + config.Port
 	fmt.Println("Server running in", addr)
