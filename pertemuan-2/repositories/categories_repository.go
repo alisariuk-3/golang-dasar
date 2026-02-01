@@ -22,7 +22,7 @@ func (repo *CategoriesRepository) GetAllCategories() ([]models.Categories, error
 
 	defer rows.Close()
 
-	var categories []models.Categories
+	categories := make([]models.Categories, 0)
 	for rows.Next() {
 		var category models.Categories
 		err := rows.Scan(&category.ID, &category.Name, &category.Description, &category.CreatedAt)
