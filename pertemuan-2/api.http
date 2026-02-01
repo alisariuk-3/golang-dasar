@@ -1,0 +1,29 @@
+### Health check
+GET http://localhost:8080/health
+
+### Get categories
+GET http://localhost:8080/categories
+
+### Create categories
+POST http://localhost:8080/categories
+Content-Type: application/json
+
+{
+   "name": "Buah",
+   "description": "Kategori untuk semua jenis buah"
+}
+
+### Get category by ID
+GET http://localhost:8080/categories/4
+
+### Update category by ID
+PUT http://localhost:8080/categories/4
+Content-Type: application/json
+
+{
+   "nama": "Susu",
+   "description": "Kategori untuk semua jenis susu"
+}
+
+### Delete category by ID
+DELETE http://localhost:8080/categories/4
