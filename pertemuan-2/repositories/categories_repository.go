@@ -33,3 +33,9 @@ func (repo *CategoriesRepository) GetAllCategories() ([]models.Categories, error
 	}
 	return categories, nil
 }
+
+func (repo *CategoriesRepository) Create(category *models.Categories) error {
+	query := "INSERT INTO categories (name, description) VALUES ($1, $2) RETURNING id"
+	err := repo.db.QueryRow(query, category.Name, category.Description).Scan(&category.ID)
+	return err
+}
