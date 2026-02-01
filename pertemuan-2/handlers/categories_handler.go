@@ -3,6 +3,7 @@ package handlers
 import (
 	"encoding/json"
 	"net/http"
+	models "pertemuan-2/model"
 	"pertemuan-2/services"
 )
 
@@ -18,6 +19,8 @@ func (h *CategoriesHandler) HandleCategories(w http.ResponseWriter, r *http.Requ
 	switch r.Method {
 	case http.MethodGet:
 		h.GetAll(w, r)
+	case http.MethodPost:
+		h.Create(w, r)
 	default:
 		http.Error(w, "Method not allowed", http.StatusMethodNotAllowed)
 	}
@@ -32,4 +35,23 @@ func (h *CategoriesHandler) GetAll(w http.ResponseWriter, r *http.Request) {
 
 	w.Header().Set("Content-Type", "application/json")
 	json.NewEncoder(w).Encode(categories)
+}
+
+func (h *CategoriesHandler) Create(w http.ResponseWriter, r *http.Request) {
+	var category models.Categories
+	err := json.NewDecoder(r.Body).Decode(&category)
+	if err != nil {
+		http.Error(w, "Invalid request body", http.StatusBadRequest)
+		return
+	}
+
+	err = h.service.Create(&category)
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusBadRequest)
+		return
+	}
+
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(http.StatusCreated)
+	json.NewEncoder(w).Encode(category)
 }
