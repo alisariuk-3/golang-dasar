@@ -74,3 +74,21 @@ func (repo *CategoriesRepository) Update(category *models.Categories) error {
 
 	return nil
 }
+
+func (repo *CategoriesRepository) Delete(id int) error {
+	query := "DELETE FROM categories WHERE id = $1"
+	result, err := repo.db.Exec(query, id)
+	if err != nil {
+		return err
+	}
+	rows, err := result.RowsAffected()
+	if err != nil {
+		return err
+	}
+
+	if rows == 0 {
+		return errors.New("Category not found")
+	}
+
+	return err
+}
