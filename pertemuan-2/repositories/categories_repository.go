@@ -1,0 +1,35 @@
+package repositories
+
+import (
+	"database/sql"
+	models "pertemuan-2/model"
+)
+
+type CategoriesRepository struct {
+	db *sql.DB
+}
+
+func NewCategoriesRepository(db *sql.DB) *CategoriesRepository {
+	return &CategoriesRepository{db: db}
+}
+
+func (repo *CategoriesRepository) GetAllCategories() ([]models.Categories, error) {
+	query := "SELECT id, name, description, created_at FROM categories"
+	rows, err := repo.db.Query(query)
+	if err != nil {
+		return nil, err
+	}
+
+	defer rows.Close()
+
+	var categories []models.Categories
+	for rows.Next() {
+		var category models.Categories
+		err := rows.Scan(&category.ID, &category.Name, &category.Description, &category.CreatedAt)
+		if err != nil {
+			return nil, err
+		}
+		categories = append(categories, category)
+	}
+	return categories, nil
+}
