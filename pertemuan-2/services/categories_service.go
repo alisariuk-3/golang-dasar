@@ -28,3 +28,7 @@ func (s *CategoriesService) GetByID(id int) (*models.Categories, error) {
 func (s *CategoriesService) Update(category *models.Categories) error {
 	return s.repo.Update(category)
 }
+
+func (s *CategoriesService) Delete(id int) error {
+	return s.repo.Delete(id)
+}
