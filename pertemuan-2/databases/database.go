@@ -4,14 +4,19 @@ import (
 	"database/sql"
 	"log"
 
-	_ "github.com/lib/pq"
+	"github.com/jackc/pgx/v5"
+	"github.com/jackc/pgx/v5/stdlib"
 )
 
 func InitDB(connectionString string) (*sql.DB, error) {
-	db, err := sql.Open("postgres", connectionString)
+	config, err := pgx.ParseConfig(connectionString)
 	if err != nil {
 		return nil, err
 	}
+
+	config.DefaultQueryExecMode = pgx.QueryExecModeSimpleProtocol
+
+	db := stdlib.OpenDB(*config)
 
 	err = db.Ping()
 	if err != nil {
