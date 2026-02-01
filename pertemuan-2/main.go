@@ -47,6 +47,8 @@ func main() {
 
 	// HTTP Routes
 	http.HandleFunc("/categories", handlers.HandleCategories)
+	http.HandleFunc("/categories/", handlers.HandleCategoryByID)
+	http.HandleFunc("/health", handlers.HealthCheck)
 
 	addr := "0.0.0.0:" + config.Port
 	fmt.Println("Server running in", addr)
