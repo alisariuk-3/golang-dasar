@@ -1,0 +1,18 @@
+package services
+
+import (
+	models "pertemuan-2/model"
+	"pertemuan-2/repositories"
+)
+
+type CategoriesService struct {
+	repo *repositories.CategoriesRepository
+}
+
+func NewCategoriesService(repo *repositories.CategoriesRepository) *CategoriesService {
+	return &CategoriesService{repo: repo}
+}
+
+func (s *CategoriesService) GetAll() ([]models.Categories, error) {
+	return s.repo.GetAllCategories()
+}
