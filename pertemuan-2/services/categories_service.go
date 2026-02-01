@@ -20,3 +20,7 @@ func (s *CategoriesService) GetAll() ([]models.Categories, error) {
 func (s *CategoriesService) Create(data *models.Categories) error {
 	return s.repo.Create(data)
 }
+
+func (s *CategoriesService) GetByID(id int) (*models.Categories, error) {
+	return s.repo.GetByID(id)
+}
