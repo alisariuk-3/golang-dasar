@@ -16,3 +16,7 @@ func NewCategoriesService(repo *repositories.CategoriesRepository) *CategoriesSe
 func (s *CategoriesService) GetAll() ([]models.Categories, error) {
 	return s.repo.GetAllCategories()
 }
+
+func (s *CategoriesService) Create(data *models.Categories) error {
+	return s.repo.Create(data)
+}
