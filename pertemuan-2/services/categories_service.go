@@ -24,3 +24,7 @@ func (s *CategoriesService) Create(data *models.Categories) error {
 func (s *CategoriesService) GetByID(id int) (*models.Categories, error) {
 	return s.repo.GetByID(id)
 }
+
+func (s *CategoriesService) Update(category *models.Categories) error {
+	return s.repo.Update(category)
+}
